@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مدیر بزرگ | TYCOON LAB</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#080d18;--panel:#101a2b;--panel2:#142238;--line:#253650;--text:#edf4ff;
+ --muted:#91a4bf;--cyan:#4de1d2;--blue:#6b9cff;--gold:#ffc96b;--pink:#ff78b7;
+ --green:#62e6a5;--red:#ff7185;--shadow:0 18px 55px #0007;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#15304a 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#182044 0,transparent 32%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.app{max-width:1440px;margin:auto;padding:22px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--cyan),#467dff);display:grid;place-items:center;color:#071321;font-size:25px;font-weight:900;box-shadow:0 8px 30px #4de1d244}
+.brand h1{font-size:20px;margin:0;font-weight:900;letter-spacing:-.5px}
+.brand small{color:var(--muted);font-size:11px;letter-spacing:2px;direction:ltr;display:block;text-align:right}
+.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.pill{background:#122039;border:1px solid var(--line);border-radius:12px;padding:9px 13px;color:var(--muted);font-size:12px}
+.btn{padding:10px 15px;border-radius:12px;background:#1a2a43;border:1px solid #314765;font-weight:700;transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 8px 24px #4de1d21c}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(135deg,#36cfc3,#4b91ff);color:#06131e;border:0}
+.btn.gold{background:linear-gradient(135deg,#f6bd58,#f08e52);color:#211407;border:0}
+.btn.danger{background:#3a1c2a;border-color:#663044;color:#ff9caf}
+.btn.small{font-size:11px;padding:7px 10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,.85fr);gap:18px}
+.maincol,.sidecol{display:grid;gap:18px;align-content:start}
+.hero{position:relative;overflow:hidden;border:1px solid #29415e;border-radius:23px;padding:24px;background:linear-gradient(115deg,#142c40,#17233d 58%,#242346);box-shadow:var(--shadow);min-height:205px}
+.hero:before{content:"";position:absolute;width:300px;height:300px;border:1px solid #4de1d222;border-radius:50%;left:-70px;top:-150px;box-shadow:0 0 0 28px #4de1d20a,0 0 0 58px #4de1d208}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;left:10%;top:10%;background:radial-gradient(circle,#4de1d21c,transparent 68%)}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.eyebrow{font-size:11px;color:var(--cyan);font-weight:800;letter-spacing:1.6px}
+.hero h2{font-size:clamp(23px,3vw,34px);line-height:1.35;margin:8px 0}
+.hero p{color:#b4c6dc;max-width:570px;font-size:13px;line-height:2;margin:0 0 15px}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:linear-gradient(145deg,#132239,#0f1929);border:1px solid var(--line);border-radius:17px;padding:15px;min-width:0}
+.stat .label{font-size:11px;color:var(--muted)}
+.stat .value{font-size:clamp(17px,2vw,24px);font-weight:900;margin:6px 0 2px;white-space:nowrap}
+.stat .sub{font-size:10px;color:var(--green)}
+.panel{background:linear-gradient(145deg,#111d30,#0e1726);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.panelhead h3{margin:0;font-size:15px}
+.panelhead span{color:var(--muted);font-size:11px}
+.business-card{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:13px;background:#14243a;border:1px solid #2a405d;border-radius:16px;padding:13px;margin-bottom:10px}
+.business-icon{height:60px;width:60px;border-radius:16px;background:linear-gradient(145deg,#1f4960,#27335e);display:grid;place-items:center;font-size:28px}
+.business-card h4{margin:0 0 4px;font-size:13px}
+.business-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.8}
+.business-right{text-align:left;display:grid;gap:6px;justify-items:end}
+.income{color:var(--green);font-size:12px;font-weight:800;direction:ltr}
+.progress{height:6px;background:#26364d;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:99px;transition:width .3s}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:8px 12px;border-radius:10px;background:#142239;color:var(--muted);font-size:11px;border:1px solid transparent}
+.tab.active{background:#1b3c4a;color:var(--cyan);border-color:#28616a}
+.shopgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shopitem{background:#14243a;border:1px solid #293e59;border-radius:15px;padding:13px;display:flex;gap:10px;align-items:center;min-width:0}
+.shopitem .ico{width:43px;height:43px;border-radius:12px;background:#203753;display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.shopitem h4{font-size:12px;margin:0 0 3px}
+.shopitem p{font-size:10px;color:var(--muted);margin:0;line-height:1.7}
+.shopitem .buy{margin-right:auto;display:grid;gap:5px;justify-items:end}
+.shopitem .price{font-size:11px;color:var(--gold);font-weight:800;white-space:nowrap}
+.mission{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #24344a}
+.mission:last-child{border:0}
+.mission .check{width:27px;height:27px;border-radius:9px;background:#203c42;color:var(--green);display:grid;place-items:center;flex-shrink:0}
+.mission strong{font-size:11px;display:block}
+.mission small{font-size:10px;color:var(--muted)}
+.mission .reward{margin-right:auto;color:var(--gold);font-size:10px;white-space:nowrap}
+.chart{height:150px;display:flex;align-items:end;gap:8px;padding:15px 3px 0;border-bottom:1px solid #30445e}
+.barwrap{flex:1;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}
+.bar{width:100%;max-width:35px;min-height:4px;border-radius:7px 7px 2px 2px;background:linear-gradient(0deg,#3979d7,#4de1d2);transition:height .3s;box-shadow:0 0 18px #4de1d222}
+.barwrap small{font-size:9px;color:var(--muted)}
+.log{display:grid;gap:8px;max-height:210px;overflow:auto}
+.logline{font-size:11px;color:#b9c9dd;background:#142238;border-radius:10px;padding:9px 11px;line-height:1.7}
+.logline b{color:var(--cyan)}
+.notice{padding:11px;border:1px solid #36566b;background:#102c38;border-radius:12px;color:#bdece7;font-size:11px;line-height:1.8}
+.footer{color:#61748f;font-size:10px;text-align:center;padding:18px}
+.modalback{position:fixed;inset:0;background:#030711c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:20;backdrop-filter:blur(8px)}
+.modalback.show{display:flex}
+.modal{width:min(470px,100%);background:#111e31;border:1px solid #3b5573;border-radius:20px;padding:22px;box-shadow:0 25px 90px #000b}
+.modal h3{margin:0 0 8px}
+.modal p{color:var(--muted);font-size:12px;line-height:2}
+.modalactions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#1b3444;border:1px solid #3d7880;color:#d9fffa;padding:11px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:40;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidecol{grid-template-columns:repeat(2,minmax(0,1fr))}.sidecol .panel:last-child{grid-column:1/-1}}
+@media(max-width:620px){.app{padding:12px}.topbar{align-items:flex-start;flex-direction:column}.statgrid{grid-template-columns:repeat(2,1fr)}.sidecol{grid-template-columns:1fr}.shopgrid{grid-template-columns:1fr}.business-card{grid-template-columns:54px 1fr}.business-icon{width:52px;height:52px}.business-right{grid-column:2;display:flex;align-items:center;justify-items:initial;justify-content:space-between;width:100%}.hero{padding:19px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="topbar">
+  <div class="brand"><div class="logo">T</div><div><h1>مدیر بزرگ</h1><small>TYCOON LAB · BUSINESS SIMULATOR</small></div></div>
+  <div class="top-actions">
+   <div class="pill">روز <b id="day">۱</b></div>
+   <div class="pill">سطح <b id="level">۱</b></div>
+   <button class="btn small" id="soundBtn">🔊 صدا روشن</button>
+   <button class="btn small" id="saveBtn">ذخیره بازی</button>
+   <button class="btn small danger" id="resetBtn">شروع از نو</button>
+  </div>
+ </header>
+ <main class="layout">
+  <section class="maincol">
+   <section class="hero">
+    <div class="hero-content">
+     <div class="eyebrow">از یک ایده تا یک امپراتوری</div>
+     <h2>شهر در انتظار تصمیم‌های توست.</h2>
+     <p>کسب‌وکار خودت را بساز، تجهیزات بخر، نیرو استخدام کن و با تصمیم‌های هوشمندانه امپراتوری اقتصادی‌ات را گسترش بده.</p>
+     <div class="hero-meta"><span class="pill">⚡ درآمد خودکار</span><span class="pill">📈 توسعه مرحله‌ای</span><span class="pill">💾 ذخیره پیشرفت</span></div>
+    </div>
+   </section>
+   <section class="statgrid">
+    <div class="stat"><div class="label">سرمایه نقدی</div><div class="value" id="cash">۲٬۵۰۰</div><div class="sub">تومان بازی</div></div>
+    <div class="stat"><div class="label">درآمد در هر نوبت</div><div class="value" id="income">۱۲۰</div><div class="sub">با هر نوبت کاری</div></div>
+    <div class="stat"><div class="label">اعتبار برند</div><div class="value" id="brand">۱۰</div><div class="sub">از ۱۰۰</div></div>
+    <div class="stat"><div class="label">ارزش مجموعه</div><div class="value" id="worth">۲٬۵۰۰</div><div class="sub">سرمایه + دارایی‌ها</div></div>
+   </section>
+   <section class="panel">
+    <div class="panelhead"><h3>🏢 مجموعه من</h3><span id="businessCount">۱ کسب‌وکار فعال</span></div>
+    <div id="businessList"></div>
+    <div class="notice" id="businessHint">هر کسب‌وکار در پایان هر نوبت برایت درآمد تولید می‌کند. با خرید تجهیزات، درآمد را افزایش بده.</div>
+   </section>
+   <section class="panel">
+    <div class="panelhead"><h3>🛠 مرکز توسعه</h3><span>سرمایه‌گذاری برای رشد</span></div>
+    <div class="tabs">
+     <button class="tab active" data-tab="equipment">تجهیزات</button>
+     <button class="tab" data-tab="business">کسب‌وکار جدید</button>
+     <button class="tab" data-tab="upgrade">ارتقا</button>
+    </div>
+    <div class="shopgrid" id="shopGrid"></div>
+   </section>
+   <section class="panel">
+    <div class="panelhead"><h3>📊 گزارش عملکرد</h3><span>درآمد ۷ نوبت اخیر</span></div>
+    <div class="chart" id="chart"></div>
+   </section>
+  </section>
+  <aside class="sidecol">
+   <section class="panel">
+    <div class="panelhead"><h3>🎯 مأموریت‌های مدیر</h3><span>پاداش ویژه</span></div>
+    <div id="missions"></div>
+   </section>
+   <section class="panel">
+    <div class="panelhead"><h3>⏱ مدیریت زمان</h3><span>هر نوبت = یک روز کاری</span></div>
+    <p style="font-size:11px;color:var(--muted);line-height:2;margin:0 0 13px">وقتی آماده‌ای، نوبت کاری را تمام کن تا درآمد کسب‌وکارها به حسابت واریز شود.</p>
+    <button class="btn primary" style="width:100%;padding:14px" id="nextTurn">پایان نوبت و دریافت درآمد ←</button>
+    <div style="display:flex;gap:8px;margin-top:9px">
+     <button class="btn small" style="flex:1" id="eventBtn">اتفاق روز</button>
+     <button class="btn small" style="flex:1" id="helpBtn">راهنما</button>
+    </div>
+   </section>
+   <section class="panel">
+    <div class="panelhead"><h3>📡 مرکز پیام‌ها</h3><span>گزارش زنده</span></div>
+    <div class="log" id="log"></div>
+   </section>
+  </aside>
+ </main>
+ <div class="footer">TYCOON LAB · یک شبیه‌ساز مدیریتی مستقل · نسخه ۱.۰</div>
+</div>
+<div class="modalback" id="modalBack"><div class="modal"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="modalactions"><button class="btn" id="modalCancel">بستن</button><button class="btn primary" id="modalOk">متوجه شدم</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.floor(n).toLocaleString('fa-IR');
+const stateDefault=()=>({
+ cash:2500,day:1,level:1,brand:10,
+ businesses:[{id:'desk',name:'استودیوی دیجیتال',icon:'💻',base:120,level:1,asset:900,desc:'خدمات دیجیتال و طراحی'}],
+ owned:['desk'],upgrades:{marketing:0,automation:0,quality:0},
+ equipment:[],history:[120,0,0,0,0,0,0],
+ missions:{first:true,expand:false,upgrade:false,brand:false},
+ sound:true,turns:0
+});
+let s=load()||stateDefault(),activeTab='equipment',audioCtx=null;
+const catalog={
+ equipment:[
+  {id:'pc',name:'ایستگاه کاری حرفه‌ای',icon:'🖥️',price:650,desc:'افزایش ۷۰ واحد درآمد در هر نوبت',effect:70},
+  {id:'server',name:'سرور ابری',icon:'🗄️',price:1100,desc:'افزایش ۱۳۰ واحد درآمد در هر نوبت',effect:130},
+  {id:'studio',name:'اتاق تولید محتوا',icon:'🎥',price:1500,desc:'افزایش ۱۸۰ واحد درآمد در هر نوبت',effect:180},
+  {id:'robot',name:'دستیار هوشمند',icon:'🤖',price:2200,desc:'افزایش ۲۷۰ واحد درآمد در هر نوبت',effect:270}
+ ],
+ business:[
+  {id:'cafe',name:'کافه مدرن',icon:'☕',price:1800,base:210,desc:'یک پاتوق محبوب با درآمد پایدار'},
+  {id:'design',name:'آژانس طراحی',icon:'🎨',price:2800,base:330,desc:'قراردادهای طراحی و هویت بصری'},
+  {id:'shop',name:'فروشگاه هوشمند',icon:'🛍️',price:3900,base:460,desc:'فروش آنلاین و حضوری'},
+  {id:'lab',name:'آزمایشگاه فناوری',icon:'🧬',price:6200,base:720,desc:'پروژه‌های نوآورانه و پردرآمد'}
+ ],
+ upgrade:[
+  {id:'marketing',name:'کمپین بازاریابی',icon:'📣',price:900,desc:'افزایش ۱۲٪ درآمد کل در هر ارتقا'},
+  {id:'automation',name:'اتوماسیون هوشمند',icon:'⚙️',price:1400,desc:'افزایش ۱۸٪ درآمد کل در هر ارتقا'},
+  {id:'quality',name:'ارتقای کیفیت',icon:'💎',price:1900,desc:'افزایش اعتبار برند و ارزش درآمد'}
+ ]
+};
+function load(){try{const raw=localStorage.getItem('tycoonLabSave');return raw?JSON.parse(raw):null}catch(e){return null}}
+function save(silent=false){localStorage.setItem('tycoonLabSave',JSON.stringify(s));if(!silent){toast('بازی با موفقیت ذخیره شد.');log('پیشرفت بازی ذخیره شد.','💾')}}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function sound(freq=520,dur=.07){if(!s.sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.connect(g);g.connect(audioCtx.destination);o.frequency.value=freq;o.type='sine';g.gain.setValueAtTime(.055,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);o.start();o.stop(audioCtx.currentTime+dur)}catch(e){}}
+function log(text,icon='•'){const el=$('log'),d=document.createElement('div');d.className='logline';d.innerHTML='<b>'+icon+'</b> '+text;el.prepend(d);while(el.children.length>12)el.lastChild.remove()}
+function income(){
+ let total=s.businesses.reduce((a,b)=>a+businessIncome(b),0);
+ total+=s.equipment.reduce((a,id)=>a+(catalog.equipment.find(x=>x.id===id)?.effect||0),0);
+ let mult=1+s.upgrades.marketing*.12+s.upgrades.automation*.18+s.upgrades.quality*.08;
+ return Math.floor(total*mult);
+}
+function businessIncome(b){return Math.floor(b.base*b.level*(1+(s.brand/250)))}
+function worth(){
+ return s.cash+s.businesses.reduce((a,b)=>a+b.asset+b.level*350,0)+
+ s.equipment.reduce((a,id)=>a+(catalog.equipment.find(x=>x.id===id)?.price||0)*.7,0);
+}
+function render(){
+ $('cash').textContent=fmt(s.cash);$('day').textContent=fmt(s.day);$('level').textContent=fmt(s.level);
+ $('income').textContent=fmt(income());$('brand').textContent=fmt(s.brand);$('worth').textContent=fmt(worth());
+ $('businessCount').textContent=fmt(s.businesses.length)+' کسب‌وکار فعال';
+ $('soundBtn').textContent=s.sound?'🔊 صدا روشن':'🔇 صدا خاموش';
+ $('businessList').innerHTML=s.businesses.map(b=>`
+ <div class="business-card">
+  <div class="business-icon">${b.icon}</div>
+  <div><h4>${b.name} <span style="color:var(--gold);font-size:10px">سطح ${fmt(b.level)}</span></h4>
+  <p>${b.desc} · ارزش دارایی ${fmt(b.asset)}</p>
+  <div class="progress"><i style="width:${Math.min(100,b.level*18)}%"></i></div></div>
+  <div class="business-right"><div class="income">+${fmt(businessIncome(b))} / روز</div>
+  <button class="btn small" data-upbusiness="${b.id}">ارتقای شعبه · ${fmt(Math.floor(500+b.level*550))}</button></div>
+ </div>`).join('');
+ document.querySelectorAll('[data-upbusiness]').forEach(btn=>btn.onclick=()=>upgradeBusiness(btn.dataset.upbusiness));
+ renderShop();renderMissions();renderChart();
+}
+function renderShop(){
+ document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===activeTab));
+ const items=catalog[activeTab];
+ $('shopGrid').innerHTML=items.map(x=>{
+  let owned=activeTab==='equipment'&&s.equipment.includes(x.id);
+  let count=activeTab==='upgrade'?s.upgrades[x.id]:0;
+  let disabled=owned;
+  let price=activeTab==='upgrade'?Math.floor(x.price*Math.pow(1.65,count)):x.price;
+  let label=owned?'خریداری شد':activeTab==='upgrade'?'ارتقا':'خرید';
+  return `<div class="shopitem"><div class="ico">${x.icon}</div>
+  <div style="min-width:0"><h4>${x.name}</h4><p>${x.desc}</p></div>
+  <div class="buy"><div class="price">${fmt(price)}</div>
+  <button class="btn small ${activeTab==='business'?'gold':''}" ${disabled?'disabled':''} data-buy="${x.id}" style="${disabled?'opacity:.45':''}">${label}</button></div></div>`;
+ }).join('');
+ document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b.dataset.buy));
+}
+function buy(id){
+ const x=catalog[activeTab].find(a=>a.id===id);if(!x)return;
+ const count=activeTab==='upgrade'?s.upgrades[id]:0;
+ const price=activeTab==='upgrade'?Math.floor(x.price*Math.pow(1.65,count)):x.price;
+ if(s.cash<price){toast('سرمایه کافی نیست؛ یک نوبت کاری را تمام کن.');sound(180);return}
+ if(activeTab==='equipment'&&s.equipment.includes(id)){toast('این تجهیز را قبلاً خریده‌ای.');return}
+ s.cash-=price;
+ if(activeTab==='equipment'){s.equipment.push(id);log('تجهیز «'+x.name+'» به مجموعه اضافه شد.','🛠')}
+ if(activeTab==='business'){
+  s.businesses.push({id:x.id,name:x.name,icon:x.icon,base:x.base,level:1,asset:price,desc:x.desc});
+  s.owned.push(id);log('کسب‌وکار جدید «'+x.name+'» افتتاح شد.','🏢');s.missions.expand=true;
+ }
+ if(activeTab==='upgrade'){
+  s.upgrades[id]++;log('ارتقای «'+x.name+'» با موفقیت انجام شد.','⚡');
+  s.missions.upgrade=true;if(id==='quality')s.brand=Math.min(100,s.brand+5);
+ }
+ sound(720,.1);render();save(true);toast('خرید با موفقیت انجام شد!');
+}
+function upgradeBusiness(id){
+ const b=s.businesses.find(x=>x.id===id);if(!b)return;
+ const price=Math.floor(500+b.level*550);
+ if(s.cash<price){toast('برای ارتقای این شعبه سرمایه کافی نیست.');return}
+ s.cash-=price;b.level++;b.asset+=Math.floor(price*.8);
+ s.brand=Math.min(100,s.brand+2);s.missions.upgrade=true;
+ log('سطح «'+b.name+'» به '+b.level+' رسید.','📈');
+ sound(760,.1);render();save(true);toast('کسب‌وکار ارتقا یافت!');
+}
+function renderMissions(){
+ const tasks=[
+  {id:'first',title:'اولین روز کاری',desc:'اولین نوبت کاری را تمام کن.',reward:300,done:s.day>1},
+  {id:'expand',title:'مدیر توسعه',desc:'یک کسب‌وکار جدید راه‌اندازی کن.',reward:600,done:s.missions.expand},
+  {id:'upgrade',title:'یک قدم جلوتر',desc:'یک ارتقا یا تجهیز بخر.',reward:450,done:s.missions.upgrade},
+  {id:'brand',title:'نامی معتبر',desc:'اعتبار برند را به ۲۵ برسان.',reward:700,done:s.brand>=25}
+ ];
+ $('missions').innerHTML=tasks.map(t=>{
+  const claimed=!!s.missions['claimed_'+t.id];
+  return `<div class="mission"><div class="check">${claimed?'✓':t.done?'★':'○'}</div>
+  <div><strong>${t.title}</strong><small>${t.desc}</small></div>
+  <div class="reward">${claimed?'دریافت شد':t.done?'+'+fmt(t.reward):'+'+fmt(t.reward)}</div>
+  ${t.done&&!claimed?`<button class="btn small" data-mission="${t.id}">دریافت</button>`:''}</div>`;
+ }).join('');
+ document.querySelectorAll('[data-mission]').forEach(b=>b.onclick=()=>claim(b.dataset.mission));
+}
+function claim(id){
+ const rewards={first:300,expand:600,upgrade:450,brand:700};
+ const done={first:s.day>1,expand:s.missions.expand,upgrade:s.missions.upgrade,brand:s.brand>=25};
+ if(!done[id]){toast('این مأموریت هنوز کامل نشده است.');return}
+ if(s.missions['claimed_'+id]){toast('جایزه قبلاً دریافت شده است.');return}
+ s.missions['claimed_'+id]=true;s.cash+=rewards[id];
+ sound(880,.12);log('جایزه مأموریت دریافت شد: '+fmt(rewards[id]),'🏆');
+ render();save(true);toast('جایزه به حسابت اضافه شد!');
+}
+function renderChart(){
+ const vals=s.history.slice(-7),max=Math.max(100,...vals);
+ $('chart').innerHTML=vals.map((v,i)=>`
+ <div class="barwrap"><div class="bar" title="${fmt(v)}" style="height:${Math.max(3,v/max*100)}%"></div>
+ <small>${fmt(s.day-vals.length+1+i)}</small></div>`).join('');
+}
+function nextTurn(){
+ const earned=income();s.cash+=earned;s.day++;s.turns++;
+ s.brand=Math.min(100,s.brand+(s.turns%3===0?2:1));
+ s.level=1+Math.floor((worth()+income()*3)/5000);
+ s.history.push(earned);s.history=s.history.slice(-7);
+ log('درآمد روز '+fmt(s.day-1)+' واریز شد: <b>'+fmt(earned)+'</b>','💰');
+ if(s.day%4===0){
+  const bonus=Math.floor(200+s.brand*8);s.cash+=bonus;
+  log('قرارداد ویژه! پاداش '+fmt(bonus)+' دریافت کردی.','🤝');
+ }
+ sound(640,.12);render();save(true);toast('درآمد '+fmt(earned)+' به حسابت واریز شد.');
+}
+function randomEvent(){
+ const events=[
+  {title:'قرارداد طلایی',text:'یک مشتری بزرگ سراغت آمده است. قرارداد را قبول می‌کنی و ۴۰۰ واحد درآمد می‌گیری.',cash:400,brand:2},
+  {title:'هزینه نگهداری',text:'یکی از تجهیزات نیاز به سرویس دارد. ۲۵۰ واحد هزینه پرداخت می‌کنی.',cash:-250,brand:0},
+  {title:'بازتاب رسانه‌ای',text:'نام مجموعه‌ات در یک رسانه معرفی شده است. اعتبار برندت ۵ واحد افزایش یافت.',cash:0,brand:5},
+  {title:'فرصت سرمایه‌گذاری',text:'یک فرصت کوتاه‌مدت پیدا شده است. با تصمیم درست ۳۰۰ واحد سود می‌گیری.',cash:300,brand:1}
+ ];
+ const e=events[Math.floor(Math.random()*events.length)];
+ s.cash=Math.max(0,s.cash+e.cash);s.brand=Math.max(0,Math.min(100,s.brand+e.brand));
+ showModal('📡 '+e.title,e.text);
+ log(e.title+'؛ '+(e.cash>=0?'+':'')+fmt(e.cash)+' سرمایه','📡');
+ render();save(true);
+}
+function showModal(title,text){
+ $('modalTitle').textContent=title;$('modalText').textContent=text;
+ $('modalBack').classList.add('show');
+}
+function closeModal(){$('modalBack').classList.remove('show')}
+function help(){
+ showModal('راهنمای مدیر بزرگ','۱) با سرمایه اولیه تجهیزات بخَر یا کسب‌وکار تازه‌ای راه‌اندازی کن. ۲) هر کسب‌وکار در هر نوبت درآمد می‌سازد. ۳) با ارتقای شعبه و خرید فناوری درآمدت را بیشتر کن. ۴) مأموریت‌ها را کامل کن و جایزه بگیر. ۵) بازی را ذخیره کن تا پیشرفتت باقی بماند. هدف: ساختن بزرگ‌ترین مجموعه اقتصادی!');
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+ activeTab=t.dataset.tab;renderShop();sound(430,.04);
+}));
+$('nextTurn').onclick=nextTurn;
+$('saveBtn').onclick=()=>save();
+$('eventBtn').onclick=randomEvent;
+$('helpBtn').onclick=help;
+$('soundBtn').onclick=()=>{
+ s.sound=!s.sound;render();toast(s.sound?'صدا روشن شد.':'صدا خاموش شد.');sound(600);
+};
+$('modalCancel').onclick=closeModal;
+$('modalOk').onclick=()=>{
+ if($('modalTitle').textContent==='شروع دوباره؟'){
+  s=stateDefault();localStorage.removeItem('tycoonLabSave');
+  render();log('یک مجموعه تازه ساخته شد.','🚀');
+ }
+ closeModal();
+};
+$('modalBack').onclick=e=>{if(e.target===$('modalBack'))closeModal()};
+$('resetBtn').onclick=()=>showModal('شروع دوباره؟','با شروع دوباره، تمام پیشرفت فعلی پاک می‌شود و بازی از سرمایه اولیه آغاز خواهد شد. برای تأیید، دکمه شروع دوباره را بزن.');
+render();
+log('به TYCOON LAB خوش آمدی، مدیر! سرمایه اولیه‌ات آماده است.','🚀');
+if(!localStorage.getItem('tycoonLabSave'))save(true);
+})();
+</script>
+</body>
+</html>
